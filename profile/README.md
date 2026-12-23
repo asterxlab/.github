@@ -12,7 +12,7 @@
 
 Both charts count commits on **AXP main** by UTC date and refresh daily. Rust line counts include comments and tests and exclude blank lines.
 
-[Commit history](https://github.com/asterxlab/AXP/commits/main/) · [Contributors](https://github.com/asterxlab/AXP/graphs/contributors) · [Releases](https://github.com/asterxlab/AXP/releases)
+[Commit history](https://github.com/asterxlab/AXP/commits/main/) · [Contributors](https://github.com/asterxlab/AXP/graphs/contributors) · [Compatibility runs](https://github.com/asterxlab/AXP/actions/workflows/compatibility.yml)
 
 ## What we work on
 
