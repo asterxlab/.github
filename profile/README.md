@@ -4,6 +4,16 @@
 
 [About the lab](https://asterxlabs.com/en/about) &nbsp; · &nbsp; [Product catalog](https://asterxlabs.com/en/products) &nbsp; · &nbsp; [Discuss a project ↗](https://asterxlabs.com/en/contact)
 
+## Engineering activity
+
+[![AXP commit calendar by day, covering the current week and the previous 52 weeks](https://raw.githubusercontent.com/asterxlab/.github/main/profile/assets/calendar.svg)](https://github.com/asterxlab/AXP/commits/main/)
+
+[![Daily commits over the past 28 days and repository totals](https://raw.githubusercontent.com/asterxlab/.github/main/profile/assets/activity.svg)](https://github.com/asterxlab/AXP/commits/main/)
+
+Both charts count commits on **AXP main** by UTC date and refresh daily. Rust line counts include comments and tests and exclude blank lines.
+
+[Commit history](https://github.com/asterxlab/AXP/commits/main/) · [Contributors](https://github.com/asterxlab/AXP/graphs/contributors) · [Releases](https://github.com/asterxlab/AXP/releases)
+
 ## What we work on
 
 | Research area | Questions we explore |
@@ -27,12 +37,3 @@ A server receives a batch of messages. Before it can reply, the connection drops
 Have a document workflow, a network reliability problem or an application idea to investigate? Tell us what you observe, what constraints matter and what a successful result would look like. For AXP bug reports and reproducible experiments, developers can work directly with us in the public repository.
 
 **[Contact the lab ↗](https://asterxlabs.com/en/contact)** &nbsp; · &nbsp; [Open an AXP issue](https://github.com/asterxlab/AXP/issues) &nbsp; · &nbsp; [Website tiếng Việt](https://asterxlabs.com/vi)
-
-<details>
-<summary>Engineering activity and release history</summary>
-
-[![AXP main branch activity over 28 days ending at the latest commit](https://raw.githubusercontent.com/asterxlab/.github/main/profile/assets/activity.svg)](https://github.com/asterxlab/AXP/commits/main/)
-
-Rust line counts include comments and tests and exclude blank lines. [Browse releases](https://github.com/asterxlab/AXP/releases) · [View contributors](https://github.com/asterxlab/AXP/graphs/contributors)
-
-</details>

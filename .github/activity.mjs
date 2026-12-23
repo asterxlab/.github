@@ -4,9 +4,9 @@ import { writeFileSync } from 'node:fs';
 const git = (...args) => execFileSync('git', ['-C', process.argv[2], ...args], {
   encoding: 'utf8', maxBuffer: 32 * 1024 * 1024
 });
-const ref = git('rev-parse', 'refs/heads/main').trim();
+const ref = git('rev-parse', process.argv[3] ?? 'refs/heads/main').trim();
 const times = git('log', '--format=%ct', ref).trim().split('\n').map(Number);
-const end = Math.floor(times[0] / 86400);
+const end = Math.floor(Date.now() / 86400000);
 const days = Array(28).fill(0);
 for (const time of times) {
   const index = Math.floor(time / 86400) - end + 27;
@@ -38,9 +38,44 @@ ${metrics.map(([name, value],i) => label(36+i*226,109,value.toLocaleString('en-U
 ${label(36,202,'Daily commits',22,'#fff',700)}
 ${label(620,202,total+' commits   /   peak '+peak+' per day',18,'#8edaff')}
 ${days.map((count,i) => {
-  const height = Math.max(4, Math.round(102*count/peak));
+  const height = Math.max(4, Math.round(102*count/Math.max(1, peak)));
   return `<rect x="${36+i*32}" y="${326-height}" width="24" height="${height}" rx="4" fill="${count?'url(#bar)':'#39577b'}"><title>${date(i-27)} · ${count} commits</title></rect>`;
 }).join('\n')}
 ${label(36,361,date(-27))}${label(396,361,'28 days · UTC')}${label(818,361,date(0))}
 </svg>\n`;
 writeFileSync('profile/assets/activity.svg', svg);
+
+const weekday = day => new Date(day * 86400000).getUTCDay();
+const start = end - weekday(end) - 52 * 7;
+const counts = new Map();
+for (const time of times) {
+  const day = Math.floor(time / 86400);
+  if (day >= start && day <= end) counts.set(day, (counts.get(day) ?? 0) + 1);
+}
+const colors = ['#223044', '#0e583d', '#15804c', '#32ab62', '#71e18b'];
+const cells = [];
+const months = [];
+for (let day = start; day <= end; day++) {
+  const column = Math.floor((day - start) / 7);
+  const x = 68 + column * 16;
+  const stamp = date(day - end);
+  if (stamp.endsWith('-01') && column < 52) {
+    months.push(label(x, 86, new Date(day * 86400000).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }), 13));
+  }
+  const count = counts.get(day) ?? 0;
+  const level = [1, 3, 6, 10].filter(min => count >= min).length;
+  cells.push(`<rect x="${x}" y="${98 + weekday(day) * 16}" width="13" height="13" rx="3" fill="${colors[level]}"><title>${stamp}: ${count} commits</title></rect>`);
+}
+const periodTotal = [...counts.values()].reduce((sum, value) => sum + value, 0);
+const calendar = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" font-family="Arial, sans-serif">
+<title>AXP commit calendar through ${date(0)} UTC</title>
+<rect width="960" height="250" rx="20" fill="#0c192b"/>
+${label(28, 42, 'Commit calendar', 23, '#fff', 700)}
+${label(560, 42, periodTotal + ' commits across ' + counts.size + ' active days', 19, '#90e3ab')}
+${months.join('')}
+${['Mon', 'Wed', 'Fri'].map((name, i) => label(28, 125 + i*32, name, 13)).join('')}
+${cells.join('\n')}
+${label(28, 232, date(start-end) + '  —  ' + date(0) + ' UTC', 14)}
+${['0', '1–2', '3–5', '6–9', '10+'].map((range, i) => `<rect x="${590 + i*66}" y="221" width="13" height="13" rx="3" fill="${colors[i]}"/>` + label(609+i*66, 232, range, 13)).join('')}
+</svg>\n`;
+writeFileSync('profile/assets/calendar.svg', calendar);
