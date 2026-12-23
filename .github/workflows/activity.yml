@@ -1,0 +1,31 @@
+name: Update AXP activity
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/activity.mjs', '.github/workflows/activity.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Read public AXP history without running project code
+        run: |
+          git clone --bare --single-branch --branch main https://github.com/asterxlab/AXP.git "$RUNNER_TEMP/AXP.git"
+          node .github/activity.mjs "$RUNNER_TEMP/AXP.git"
+      - name: Publish changed chart
+        run: |
+          git add profile/assets/activity.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh AXP code activity'
+          git push origin HEAD:main
