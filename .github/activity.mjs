@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const git = (...args) => execFileSync('git', ['-C', process.argv[2], ...args], {
   encoding: 'utf8', maxBuffer: 32 * 1024 * 1024
@@ -25,6 +25,25 @@ const metrics = [
 ];
 const total = days.reduce((a,b) => a+b, 0);
 const peak = Math.max(...days);
+const readmePath = 'profile/README.md';
+const readme = readFileSync(readmePath, 'utf8');
+const activityBlock = /^<!-- axp-activity:start -->\r?\n[\s\S]*?^<!-- axp-activity:end -->/m;
+if (!activityBlock.test(readme)) {
+  throw new Error('Missing activity markers in profile README');
+}
+const summaryValues = [total, ...metrics.map(([, value]) => value)]
+  .map(value => value.toLocaleString('en-US'));
+const summary = [
+  '<!-- axp-activity:start -->',
+  '',
+  '| Snapshot (UTC) | Commits in 28 days | Total commits | Tracked files | Rust files | Rust lines |',
+  '| --- | ---: | ---: | ---: | ---: | ---: |',
+  `| ${date(0)} | ${summaryValues.join(' | ')} |`,
+  '',
+  '<!-- axp-activity:end -->'
+].join('\n');
+writeFileSync(readmePath, readme.replace(activityBlock, summary));
+
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384" font-family="Arial, sans-serif">
 <title>AXP main · ${total} commits in 28 days through ${date(0)} UTC</title>
 <defs><linearGradient id="bg" x2="1" y2="0.4"><stop stop-color="#071630"/><stop offset="1" stop-color="#102e5c"/></linearGradient>

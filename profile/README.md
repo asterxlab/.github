@@ -1,4 +1,4 @@
-[![asterxlabs — Independent technology research in Vietnam](https://raw.githubusercontent.com/asterxlab/.github/main/profile/assets/lab-header.svg)](https://asterxlabs.com/en/about)
+[![asterxlabs — Independent technology research in Vietnam](./assets/lab-header.svg)](https://asterxlabs.com/en/about)
 
 **asterxlabs is an independent technology research lab based in Vietnam.** We build software prototypes to answer practical engineering questions. Can a document reader show where its answer came from? Can a client recover when a connection drops halfway through an exchange? We use experiments like these to decide which ideas to develop into products.
 
@@ -6,9 +6,17 @@
 
 ## Engineering activity
 
-[![AXP commit calendar by day, covering the current week and the previous 52 weeks](https://raw.githubusercontent.com/asterxlab/.github/main/profile/assets/calendar.svg)](https://github.com/asterxlab/AXP/commits/main/)
+[![AXP commit calendar by day, covering the current week and the previous 52 weeks](./assets/calendar.svg)](https://github.com/asterxlab/AXP/commits/main/)
 
-[![Daily commits over the past 28 days and repository totals](https://raw.githubusercontent.com/asterxlab/.github/main/profile/assets/activity.svg)](https://github.com/asterxlab/AXP/commits/main/)
+[![Daily commits over the past 28 days and repository totals](./assets/activity.svg)](https://github.com/asterxlab/AXP/commits/main/)
+
+<!-- axp-activity:start -->
+
+| Snapshot (UTC) | Commits in 28 days | Total commits | Tracked files | Rust files | Rust lines |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2026-12-25 | 259 | 259 | 114 | 69 | 18,204 |
+
+<!-- axp-activity:end -->
 
 Both charts count commits on **AXP main** by UTC date and refresh daily. Rust line counts include comments and tests and exclude blank lines.
 
@@ -26,7 +34,7 @@ Both charts count commits on **AXP main** by UTC date and refresh daily. Rust li
 
 ## Inside the lab · Aster Exchange Protocol
 
-[![Aster Exchange Protocol, an experimental network protocol by asterxlabs](https://raw.githubusercontent.com/asterxlab/.github/main/profile/assets/axp-cover.png)](https://github.com/asterxlab/AXP)
+[![Aster Exchange Protocol, an experimental network protocol by asterxlabs](./assets/axp-cover.png)](https://github.com/asterxlab/AXP)
 
 A server receives a batch of messages. Before it can reply, the connection drops. **AXP Lab** recreates this interruption on a local machine and measures how long the client waits for its next acknowledgement. The Rust workspace includes the client, server and tools to repeat the experiment on Windows and Linux.
 
