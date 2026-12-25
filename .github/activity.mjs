@@ -33,8 +33,17 @@ if (!activityBlock.test(readme)) {
 }
 const summaryValues = [total, ...metrics.map(([, value]) => value)]
   .map(value => value.toLocaleString('en-US'));
+const assetBase = 'https://cdn.jsdelivr.net/gh/asterxlab/.github@main/profile/assets';
+const activityVersion = `${date(0)}-${ref.slice(0, 12)}`;
+const commitHistory = 'https://github.com/asterxlab/AXP/commits/main/';
+const chartLink = (file, alt) =>
+  `[![${alt}](${assetBase}/${file}?v=${activityVersion})](${commitHistory})`;
 const summary = [
   '<!-- axp-activity:start -->',
+  '',
+  chartLink('calendar.svg', 'AXP commit calendar by day, covering the current week and the previous 52 weeks'),
+  '',
+  chartLink('activity.svg', 'Daily commits over the past 28 days and repository totals'),
   '',
   '| Snapshot (UTC) | Commits in 28 days | Total commits | Tracked files | Rust files | Rust lines |',
   '| --- | ---: | ---: | ---: | ---: | ---: |',
