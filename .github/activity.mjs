@@ -6,7 +6,9 @@ const git = (...args) => execFileSync('git', ['-C', process.argv[2], ...args], {
 });
 const ref = git('rev-parse', process.argv[3] ?? 'refs/heads/main').trim();
 const times = git('log', '--format=%ct', ref).trim().split('\n').map(Number);
-const end = Math.floor(Date.now() / 86400000);
+const end = Math.floor((process.env.AXP_ACTIVITY_DAY
+  ? Date.parse(process.env.AXP_ACTIVITY_DAY)
+  : Date.now()) / 86400000);
 const days = Array(28).fill(0);
 for (const time of times) {
   const index = Math.floor(time / 86400) - end + 27;
@@ -25,33 +27,43 @@ const metrics = [
 ];
 const total = days.reduce((a,b) => a+b, 0);
 const peak = Math.max(...days);
-const readmePath = 'profile/README.md';
-const readme = readFileSync(readmePath, 'utf8');
-const activityBlock = /^<!-- axp-activity:start -->\r?\n[\s\S]*?^<!-- axp-activity:end -->/m;
-if (!activityBlock.test(readme)) {
-  throw new Error('Missing activity markers in profile README');
+function writeReadme(assetCommit) {
+  if (!/^[0-9a-f]{40}$/.test(assetCommit)) {
+    throw new Error('Expected a full profile asset commit SHA');
+  }
+  const readmePath = 'profile/README.md';
+  const readme = readFileSync(readmePath, 'utf8');
+  const activityBlock = /^<!-- axp-activity:start -->\r?\n[\s\S]*?^<!-- axp-activity:end -->/m;
+  if (!activityBlock.test(readme)) {
+    throw new Error('Missing activity markers in profile README');
+  }
+  const summaryValues = [total, ...metrics.map(([, value]) => value)]
+    .map(value => value.toLocaleString('en-US'));
+  const assetBase = `https://raw.githubusercontent.com/asterxlab/.github/${assetCommit}/profile/assets`;
+  const commitHistory = 'https://github.com/asterxlab/AXP/commits/main/';
+  const chartLink = (file, alt) =>
+    `[![${alt}](${assetBase}/${file})](${commitHistory})`;
+  const summary = [
+    '<!-- axp-activity:start -->',
+    '',
+    chartLink('calendar.svg', 'AXP commit calendar by day, covering the current week and the previous 52 weeks'),
+    '',
+    chartLink('activity.svg', 'Daily commits over the past 28 days and repository totals'),
+    '',
+    '| Snapshot (UTC) | Commits in 28 days | Total commits | Tracked files | Rust files | Rust lines |',
+    '| --- | ---: | ---: | ---: | ---: | ---: |',
+    `| ${date(0)} | ${summaryValues.join(' | ')} |`,
+    '',
+    '<!-- axp-activity:end -->'
+  ].join('\n');
+  writeFileSync(readmePath, readme.replace(activityBlock, summary));
 }
-const summaryValues = [total, ...metrics.map(([, value]) => value)]
-  .map(value => value.toLocaleString('en-US'));
-const assetBase = 'https://cdn.jsdelivr.net/gh/asterxlab/.github@main/profile/assets';
-const activityVersion = `${date(0)}-${ref.slice(0, 12)}`;
-const commitHistory = 'https://github.com/asterxlab/AXP/commits/main/';
-const chartLink = (file, alt) =>
-  `[![${alt}](${assetBase}/${file}?v=${activityVersion})](${commitHistory})`;
-const summary = [
-  '<!-- axp-activity:start -->',
-  '',
-  chartLink('calendar.svg', 'AXP commit calendar by day, covering the current week and the previous 52 weeks'),
-  '',
-  chartLink('activity.svg', 'Daily commits over the past 28 days and repository totals'),
-  '',
-  '| Snapshot (UTC) | Commits in 28 days | Total commits | Tracked files | Rust files | Rust lines |',
-  '| --- | ---: | ---: | ---: | ---: | ---: |',
-  `| ${date(0)} | ${summaryValues.join(' | ')} |`,
-  '',
-  '<!-- axp-activity:end -->'
-].join('\n');
-writeFileSync(readmePath, readme.replace(activityBlock, summary));
+
+const assetCommit = process.env.AXP_ACTIVITY_ASSET_COMMIT;
+if (assetCommit) {
+  writeReadme(assetCommit);
+  process.exit(0);
+}
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384" font-family="Arial, sans-serif">
 <title>AXP main · ${total} commits in 28 days through ${date(0)} UTC</title>
@@ -63,13 +75,13 @@ ${label(60,47,'AXP   /   main',22,'#fff',700)}
 ${label(683,46,'Latest commit    '+ref.slice(0,7),18,'#8edaff')}
 ${metrics.map(([name, value],i) => label(36+i*226,109,value.toLocaleString('en-US'),42,'#fff',700)+label(36+i*226,138,name)).join('\n')}
 <path d="M36 164H924" stroke="#36537b"/>
-${label(36,202,'Daily commits',22,'#fff',700)}
+${label(36,202,'Daily commits · UTC',22,'#fff',700)}
 ${label(620,202,total+' commits   /   peak '+peak+' per day',18,'#8edaff')}
 ${days.map((count,i) => {
   const height = Math.max(4, Math.round(102*count/Math.max(1, peak)));
   return `<rect x="${36+i*32}" y="${326-height}" width="24" height="${height}" rx="4" fill="${count?'url(#bar)':'#39577b'}"><title>${date(i-27)} · ${count} commits</title></rect>`;
 }).join('\n')}
-${label(36,361,date(-27))}${label(396,361,'28 days · UTC')}${label(818,361,date(0))}
+${[-27, -21, -14, -7, 0].map(offset => label(Math.min(818, 36 + (offset + 27) * 32), 361, date(offset), 16)).join('')}
 </svg>\n`;
 writeFileSync('profile/assets/activity.svg', svg);
 
@@ -92,7 +104,8 @@ for (let day = start; day <= end; day++) {
   }
   const count = counts.get(day) ?? 0;
   const level = [1, 3, 6, 10].filter(min => count >= min).length;
-  cells.push(`<rect x="${x}" y="${98 + weekday(day) * 16}" width="13" height="13" rx="3" fill="${colors[level]}"><title>${stamp}: ${count} commits</title></rect>`);
+  const outline = day === end ? ' stroke="#c8f8dc" stroke-width="1.5"' : '';
+  cells.push(`<rect x="${x}" y="${98 + weekday(day) * 16}" width="13" height="13" rx="3" fill="${colors[level]}"${outline}><title>${stamp}: ${count} commits</title></rect>`);
 }
 const periodTotal = [...counts.values()].reduce((sum, value) => sum + value, 0);
 const calendar = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" font-family="Arial, sans-serif">
