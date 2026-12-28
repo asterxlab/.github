@@ -8,13 +8,13 @@
 
 <!-- axp-activity:start -->
 
-[![AXP commit calendar by day, covering the current week and the previous 52 weeks](https://raw.githubusercontent.com/asterxlab/.github/dbf8f8067e3b7044cb2c04cdb3e1a0e4a93aca9b/profile/assets/calendar.svg)](https://github.com/asterxlab/AXP/commits/main/)
+[![AXP commit calendar by day, covering the current week and the previous 52 weeks](https://raw.githubusercontent.com/asterxlab/.github/c1116ce2bdf46cef80c73424d8f34c54a74b7282/profile/assets/calendar.svg)](https://github.com/asterxlab/AXP/commits/main/)
 
-[![Daily commits over the past 28 days and repository totals](https://raw.githubusercontent.com/asterxlab/.github/dbf8f8067e3b7044cb2c04cdb3e1a0e4a93aca9b/profile/assets/activity.svg)](https://github.com/asterxlab/AXP/commits/main/)
+[![Daily commits over the past 28 days and repository totals](https://raw.githubusercontent.com/asterxlab/.github/c1116ce2bdf46cef80c73424d8f34c54a74b7282/profile/assets/activity.svg)](https://github.com/asterxlab/AXP/commits/main/)
 
 | Snapshot (UTC) | Commits in 28 days | Total commits | Tracked files | Rust files | Rust lines |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 2026-12-27 | 426 | 426 | 158 | 90 | 25,585 |
+| 2026-12-28 | 440 | 440 | 160 | 90 | 25,800 |
 
 <!-- axp-activity:end -->
 
