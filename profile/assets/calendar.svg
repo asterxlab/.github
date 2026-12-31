@@ -2,7 +2,7 @@
 <title>AXP commit calendar through 2026-12-31 UTC</title>
 <rect width="960" height="250" rx="20" fill="#0c192b"/>
 <text x="28" y="42" font-size="23" fill="#fff" font-weight="700">Commit calendar</text>
-<text x="560" y="42" font-size="19" fill="#90e3ab" font-weight="400">529 commits across 15 active days</text>
+<text x="560" y="42" font-size="19" fill="#90e3ab" font-weight="400">530 commits across 15 active days</text>
 <text x="68" y="86" font-size="13" fill="#aec7e5" font-weight="400">Jan</text><text x="148" y="86" font-size="13" fill="#aec7e5" font-weight="400">Feb</text><text x="212" y="86" font-size="13" fill="#aec7e5" font-weight="400">Mar</text><text x="276" y="86" font-size="13" fill="#aec7e5" font-weight="400">Apr</text><text x="340" y="86" font-size="13" fill="#aec7e5" font-weight="400">May</text><text x="420" y="86" font-size="13" fill="#aec7e5" font-weight="400">Jun</text><text x="484" y="86" font-size="13" fill="#aec7e5" font-weight="400">Jul</text><text x="548" y="86" font-size="13" fill="#aec7e5" font-weight="400">Aug</text><text x="628" y="86" font-size="13" fill="#aec7e5" font-weight="400">Sep</text><text x="692" y="86" font-size="13" fill="#aec7e5" font-weight="400">Oct</text><text x="772" y="86" font-size="13" fill="#aec7e5" font-weight="400">Nov</text><text x="836" y="86" font-size="13" fill="#aec7e5" font-weight="400">Dec</text>
 <text x="28" y="125" font-size="13" fill="#aec7e5" font-weight="400">Mon</text><text x="28" y="157" font-size="13" fill="#aec7e5" font-weight="400">Wed</text><text x="28" y="189" font-size="13" fill="#aec7e5" font-weight="400">Fri</text>
 <rect x="68" y="98" width="13" height="13" rx="3" fill="#223044"><title>2025-12-28: 0 commits</title></rect>
@@ -373,7 +373,7 @@
 <rect x="900" y="114" width="13" height="13" rx="3" fill="#71e18b"><title>2026-12-28: 25 commits</title></rect>
 <rect x="900" y="130" width="13" height="13" rx="3" fill="#71e18b"><title>2026-12-29: 38 commits</title></rect>
 <rect x="900" y="146" width="13" height="13" rx="3" fill="#71e18b"><title>2026-12-30: 37 commits</title></rect>
-<rect x="900" y="162" width="13" height="13" rx="3" fill="#0e583d" stroke="#c8f8dc" stroke-width="1.5"><title>2026-12-31: 1 commits</title></rect>
+<rect x="900" y="162" width="13" height="13" rx="3" fill="#0e583d" stroke="#c8f8dc" stroke-width="1.5"><title>2026-12-31: 2 commits</title></rect>
 <text x="28" y="232" font-size="14" fill="#aec7e5" font-weight="400">2025-12-28  —  2026-12-31 UTC</text>
 <rect x="590" y="221" width="13" height="13" rx="3" fill="#223044"/><text x="609" y="232" font-size="13" fill="#aec7e5" font-weight="400">0</text><rect x="656" y="221" width="13" height="13" rx="3" fill="#0e583d"/><text x="675" y="232" font-size="13" fill="#aec7e5" font-weight="400">1–2</text><rect x="722" y="221" width="13" height="13" rx="3" fill="#15804c"/><text x="741" y="232" font-size="13" fill="#aec7e5" font-weight="400">3–5</text><rect x="788" y="221" width="13" height="13" rx="3" fill="#32ab62"/><text x="807" y="232" font-size="13" fill="#aec7e5" font-weight="400">6–9</text><rect x="854" y="221" width="13" height="13" rx="3" fill="#71e18b"/><text x="873" y="232" font-size="13" fill="#aec7e5" font-weight="400">10+</text>
 </svg>
