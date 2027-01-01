@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384" font-family="Arial, sans-serif">
-<title>AXP main · 537 commits in 28 days through 2027-01-01 UTC</title>
+<title>AXP main · 538 commits in 28 days through 2027-01-01 UTC</title>
 <defs><linearGradient id="bg" x2="1" y2="0.4"><stop stop-color="#071630"/><stop offset="1" stop-color="#102e5c"/></linearGradient>
 <linearGradient id="bar" x2="0" y2="1"><stop stop-color="#62e3ff"/><stop offset="1" stop-color="#2876ed"/></linearGradient></defs>
 <rect width="960" height="384" rx="20" fill="url(#bg)"/>
 <circle cx="41" cy="40" r="6" fill="#57deff"/>
 <text x="60" y="47" font-size="22" fill="#fff" font-weight="700">AXP   /   main</text>
-<text x="683" y="46" font-size="18" fill="#8edaff" font-weight="400">Latest commit    44c2277</text>
-<text x="36" y="109" font-size="42" fill="#fff" font-weight="700">537</text><text x="36" y="138" font-size="18" fill="#aec7e5" font-weight="400">Commits</text>
+<text x="683" y="46" font-size="18" fill="#8edaff" font-weight="400">Latest commit    b06ce08</text>
+<text x="36" y="109" font-size="42" fill="#fff" font-weight="700">538</text><text x="36" y="138" font-size="18" fill="#aec7e5" font-weight="400">Commits</text>
 <text x="262" y="109" font-size="42" fill="#fff" font-weight="700">177</text><text x="262" y="138" font-size="18" fill="#aec7e5" font-weight="400">Tracked files</text>
 <text x="488" y="109" font-size="42" fill="#fff" font-weight="700">91</text><text x="488" y="138" font-size="18" fill="#aec7e5" font-weight="400">Rust files</text>
 <text x="714" y="109" font-size="42" fill="#fff" font-weight="700">26,989</text><text x="714" y="138" font-size="18" fill="#aec7e5" font-weight="400">Rust lines¹</text>
 <path d="M36 164H924" stroke="#36537b"/>
 <text x="36" y="202" font-size="22" fill="#fff" font-weight="700">Daily commits · UTC</text>
-<text x="620" y="202" font-size="18" fill="#8edaff" font-weight="400">537 commits   /   peak 99 per day</text>
+<text x="620" y="202" font-size="18" fill="#8edaff" font-weight="400">538 commits   /   peak 99 per day</text>
 <rect x="36" y="322" width="24" height="4" rx="4" fill="#39577b"><title>2026-12-05 · 0 commits</title></rect>
 <rect x="68" y="322" width="24" height="4" rx="4" fill="#39577b"><title>2026-12-06 · 0 commits</title></rect>
 <rect x="100" y="322" width="24" height="4" rx="4" fill="#39577b"><title>2026-12-07 · 0 commits</title></rect>
@@ -40,6 +40,6 @@
 <rect x="804" y="287" width="24" height="39" rx="4" fill="url(#bar)"><title>2026-12-29 · 38 commits</title></rect>
 <rect x="836" y="288" width="24" height="38" rx="4" fill="url(#bar)"><title>2026-12-30 · 37 commits</title></rect>
 <rect x="868" y="322" width="24" height="4" rx="4" fill="url(#bar)"><title>2026-12-31 · 2 commits</title></rect>
-<rect x="900" y="319" width="24" height="7" rx="4" fill="url(#bar)"><title>2027-01-01 · 7 commits</title></rect>
+<rect x="900" y="318" width="24" height="8" rx="4" fill="url(#bar)"><title>2027-01-01 · 8 commits</title></rect>
 <text x="36" y="361" font-size="16" fill="#aec7e5" font-weight="400">2026-12-05</text><text x="228" y="361" font-size="16" fill="#aec7e5" font-weight="400">2026-12-11</text><text x="452" y="361" font-size="16" fill="#aec7e5" font-weight="400">2026-12-18</text><text x="676" y="361" font-size="16" fill="#aec7e5" font-weight="400">2026-12-25</text><text x="818" y="361" font-size="16" fill="#aec7e5" font-weight="400">2027-01-01</text>
 </svg>
